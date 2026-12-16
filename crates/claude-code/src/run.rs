@@ -198,7 +198,7 @@ pub enum ParseError {
 #[serde(tag = "type", rename_all = "snake_case")]
 enum Event {
     System {
-        // claude: only the `init` event has it.
+        // Only the `init` event has it.
         claude_code_version: Option<String>,
     },
     Assistant {
