@@ -1,3 +1,3 @@
 # minimal-claude-code
 
-A minimalist's Claude Code setup.
+A minimalist's claude code setup.
