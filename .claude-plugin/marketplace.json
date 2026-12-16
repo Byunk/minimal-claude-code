@@ -1,0 +1,7 @@
+{
+  "name": "minimal-claude-code",
+  "owner": { "name": "Kyungho Byoun" },
+  "plugins": [
+    { "name": "minimal-claude-code", "source": "./" }
+  ]
+}

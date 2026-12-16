@@ -2,6 +2,14 @@
 
 A minimalist's claude code setup.
 
+## Installation
+
+Run this command in claude code 2.1.275 or later:
+
+```
+/plugin install minimal-claude-code --marketplace Byunk/minimal-claude-code
+```
+
 ## Benchmarks
 
 ### `researcher` v1
