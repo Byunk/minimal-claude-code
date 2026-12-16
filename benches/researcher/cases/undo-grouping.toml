@@ -1,0 +1,18 @@
+# https://github.com/codemirror/commands/blob/5b9bac974f2c4af3e20b045adef949667872ecad/src/history.ts#L307-L337
+# https://github.com/ProseMirror/prosemirror-history/blob/445409bc99c88550c2312f5610829ecb25105a5f/src/history.ts#L277-L312
+# https://github.com/zed-industries/zed/blob/1cab1cb9ebe027150c744a112051e60916659a4b/crates/text/src/text.rs#L215-L225
+# https://github.com/microsoft/vscode/blob/eae627eb00e0f607974277dfbca2aabbcfddda1c/src/vs/editor/common/cursor/cursorTypeEditOperations.ts#L1014-L1049
+
+version = 1
+prompt = """
+A text editor must decide which edits one undo reverts. How do established editors group \
+typed text into undo steps, why do they do it that way, and how do they treat text that \
+comes from an input method editor (IME)?"""
+
+checklist = [
+  "Some editors group by time: a pause that is longer than a limit starts a new step. (One editor with its limit is sufficient, such as 500 ms in CodeMirror and ProseMirror, or 300 ms in Zed.)",
+  "Some editors also compare the position: a change that does not touch the previous change starts a new step, even before the time limit.",
+  "Some editors group by the type of the edit and not by time. (For example, VS Code puts an undo stop between words and spaces, and between typing and deleting.)",
+  "The updates of one IME composition stay in one undo step, even when they take longer than the time limit. (One editor is sufficient.)",
+  "The application can control the steps: it can force a boundary, or keep a change out of the history. (One example is sufficient, such as `isolateHistory` or `addToHistory`.)",
+]

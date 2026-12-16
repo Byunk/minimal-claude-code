@@ -1,0 +1,22 @@
+# https://github.com/iterative/dvc/blob/b59add99ee667f2b352cc1be337619f965fe3fea/dvc/stage/cache.py#L28-L70
+# https://github.com/UKGovernmentBEIS/inspect_ai/blob/c3f5102c48823ac823e6949c608d5efbe2c788ff/docs/caching.qmd
+# https://github.com/UKGovernmentBEIS/inspect_ai/blob/c3f5102c48823ac823e6949c608d5efbe2c788ff/src/inspect_ai/_eval/evalset.py#L2538
+# https://www.promptfoo.dev/docs/configuration/caching/
+# https://bazel.build/remote/caching
+
+version = 1
+prompt = """
+An eval tool saves the score of each run and skips the runs that it already has. A \
+person must raise a version number by hand when a prompt or a test case changes, so an \
+edit without a new number goes unnoticed. How do established eval frameworks and build \
+tools decide that a saved result is still valid, why do they do it that way, and which \
+changes do they still miss?"""
+
+checklist = [
+  "A common design makes the key from the content of the inputs, for example a hash of the command, the files, and the parameters, so that an edit makes the old result stale without a manual step.",
+  "The settings that produce the output are a part of the key, not only the input files. (One example is sufficient, such as the model name and its generation settings, or the command line.)",
+  "An established tool also uses a version that a person sets. (For example, the task `version` in Inspect AI.)",
+  "Repeated runs of the same input need their own keys, so that a repetition does not reuse the result of another one. (For example, the epoch in Inspect AI or the repeat index in promptfoo.)",
+  "A key misses the inputs that the tool does not track, and then a stale result is reused. (One example is sufficient, such as a compiler outside the Bazel workspace, or a model alias that starts to point to a newer model.)",
+  "Caches of model responses also expire after some time. (For example, 1 week in Inspect AI or 14 days in promptfoo.)",
+]

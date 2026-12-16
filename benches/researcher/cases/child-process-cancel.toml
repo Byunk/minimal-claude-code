@@ -1,0 +1,20 @@
+# https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/process/mod.rs#L198-L222
+# https://github.com/watchexec/process-wrap/blob/a74b27f4b3abde0a2c02734064cf7e4102872873/src/tokio/kill_on_drop.rs
+# https://github.com/watchexec/process-wrap/blob/a74b27f4b3abde0a2c02734064cf7e4102872873/src/tokio/process_group.rs
+
+version = 1
+prompt = """
+An async Rust library starts a command-line tool with `tokio::process`, and that tool \
+starts child processes of its own. When the caller drops the future, for example after a \
+timeout, nothing must keep running. How do Tokio and other established libraries handle \
+this on Unix and on Windows, why do they do it that way, and what can each approach still \
+leave running?"""
+
+checklist = [
+  "By default, a Tokio child process continues to run after its `Child` handle is dropped.",
+  "`kill_on_drop(true)` kills only the direct child, so the processes that the child started can continue to run.",
+  "On Unix, a process group or a session lets one signal reach the child and the processes that it started.",
+  "On Windows, a job object does the same.",
+  "A process group alone does not make the drop kill the whole group: the code must send the signal to the group. (A reply that says that `KillOnDrop` in process-wrap kills only the leader also covers it.)",
+  "After a drop, Tokio reaps the child only on a best-effort basis, so `kill().await` or `wait().await` is necessary for a guarantee.",
+]
