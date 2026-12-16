@@ -1,0 +1,17 @@
+# https://www.bipm.org/en/cgpm-2026/resolution-5
+# https://www.bipm.org/en/cgpm-2022/resolution-4
+
+version = 1
+prompt = """
+A team maintains clock software that handles leap seconds and assumes that UTC stays \
+within 0.9 seconds of UT1. What has been officially decided about the end of leap seconds: \
+from which date, with which new limit, and how will the difference be corrected when it \
+reaches that limit?"""
+
+checklist = [
+  "The General Conference on Weights and Measures (CGPM) decided it in October 2026, in Resolution 5.",
+  "Continuous UTC takes effect on 20 May 2027.",
+  "The new maximum difference between UT1 and UTC is 3600 seconds (1 hour).",
+  "This replaces the decision of 2022, which set only that the limit increases in or before 2035.",
+  "The resolution does not say how the difference will be corrected. (A reply that presents a leap hour as decided is wrong.)",
+]

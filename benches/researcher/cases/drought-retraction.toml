@@ -1,0 +1,17 @@
+# https://www.nature.com/articles/s41586-026-11027-z
+# https://retractionwatch.com/2026/09/02/oxford-researchers-retract-nature-paper-on-atmospheric-thirst-for-calculation-errors/
+
+version = 1
+prompt = """
+A report cites the 2025 Nature paper "Warming accelerates global drought severity" for the \
+claim that the growing evaporative demand of the atmosphere made droughts about 40% more \
+severe on average. Can the report still cite it? Give the status of the paper, the reason \
+for it, and what that does and does not show about the claim."""
+
+checklist = [
+  "Nature retracted the paper in September 2026.",
+  "The reason is errors in the calculation. (One error is sufficient, such as averages without area weighting, or dates that the code did not parse correctly.)",
+  "The authors plan to submit a corrected version for a new peer review.",
+  "The lead author says that the number becomes slightly lower and that the conclusion stays the same.",
+  "The retraction removes the support for the 40% number, but it does not show that the claim is false.",
+]
