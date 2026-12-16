@@ -21,6 +21,7 @@ mod report;
 mod trial;
 
 use std::fs;
+use std::num::NonZeroUsize;
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -33,7 +34,7 @@ use crate::bench::Bench;
 use crate::history::History;
 use crate::trial::{Trial, measure, missing_trials};
 
-const JOBS: usize = 15;
+const DEFAULT_JOBS: NonZeroUsize = NonZeroUsize::new(15).unwrap();
 
 #[derive(Parser)]
 struct Args {
@@ -48,6 +49,9 @@ struct Args {
     /// Use these efforts in place of the ones in `bench.toml`.
     #[arg(long = "effort")]
     efforts: Vec<Effort>,
+    /// The maximum number of runs at the same time.
+    #[arg(short, long, default_value_t = DEFAULT_JOBS)]
+    jobs: NonZeroUsize,
 }
 
 #[tokio::main]
@@ -66,13 +70,18 @@ async fn main() -> Result<()> {
 
     if args.run {
         let trials = missing_trials(&bench, &history);
-        run(trials, &bench, &mut history).await?;
+        run(trials, &bench, &mut history, args.jobs).await?;
     }
     report::report(&bench, &history);
     Ok(())
 }
 
-async fn run(trials: Vec<Trial>, bench: &Arc<Bench>, history: &mut History) -> Result<()> {
+async fn run(
+    trials: Vec<Trial>,
+    bench: &Arc<Bench>,
+    history: &mut History,
+    jobs: NonZeroUsize,
+) -> Result<()> {
     eprintln!("{} runs to do", trials.len());
 
     let agent = &bench.agent;
@@ -86,7 +95,7 @@ async fn run(trials: Vec<Trial>, bench: &Arc<Bench>, history: &mut History) -> R
     let mut pending = trials.into_iter();
     let mut running = JoinSet::new();
     loop {
-        while running.len() < JOBS
+        while running.len() < jobs.get()
             && let Some(trial) = pending.next()
         {
             eprintln!("start   {}", trial.name());
