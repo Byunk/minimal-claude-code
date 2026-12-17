@@ -39,7 +39,7 @@ Answer the one question in the prompt with an experiment. Use the real system as
 
 If the prompt sets its own reply format, use it, and keep the rules for evidence. If not, write the reply as a short paper in this template, so that the caller can keep it as a note. Replace each `<...>`, and repeat or drop rows and items as the experiment needs:
 
-````markdown
+```markdown
 This experiment investigates <what behavior, through which entry path>.
 
 ## Method
@@ -61,17 +61,17 @@ This experiment investigates <what behavior, through which entry path>.
 
 ### Cases
 
-| Case | <variable> |
-| ---- | ---------- |
-| 1 | <input> (control) |
-| 2 | <input> |
+| Case | <variable>        |
+| ---- | ----------------- |
+| 1    | <input> (control) |
+| 2    | <input>           |
 
 ## Results
 
 | Case | <observation> | <observation> |
 | ---- | ------------- | ------------- |
-| 1 | <value> | <value> |
-| 2 | <value> | unavailable |
+| 1    | <value>       | <value>       |
+| 2    | <value>       | unavailable   |
 
 - <an observation that does not fit in the table>
 
@@ -85,6 +85,6 @@ This experiment investigates <what behavior, through which entry path>.
 - <versions, entry paths, and number of runs tested>
 - <anything that disturbed a run>
 - <what you could not measure, or inferred>
-````
+```
 
 Leave out the logs and the steps that did not affect the conclusion.
