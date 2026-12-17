@@ -10,11 +10,17 @@ Run this command in claude code 2.1.275 or later:
 /plugin install minimal-claude-code --marketplace Byunk/minimal-claude-code
 ```
 
+## Catalog
+
+| Name           | Type  | Description                                                                                                     | Benchmark                |
+| -------------- | ----- | --------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `researcher`   | agent | Answers one research question on a public topic.                                                                | [results](#researcher)   |
+| `experimenter` | agent | Answers one question about how a program or system behaves, by running the smallest experiment that settles it. | [results](#experimenter) |
+| `git-add`      | skill | Stages the changes for one file or task, and suggests a commit subject.                                         | —                        |
+
 ## Benchmarks
 
 ### `researcher`
-
-Answers one research question on a public topic.
 
 | model      | effort | correct |  cost | time |
 | ---------- | ------ | ------: | ----: | ---: |
@@ -24,8 +30,6 @@ Answers one research question on a public topic.
 | sonnet-5-5 | medium |     90% | $0.35 | 115s |
 
 ### `experimenter`
-
-Answers one question about how a program or system behaves, by running the smallest experiment that settles it.
 
 | model      | effort | correct |   cost | time |
 | ---------- | ------ | ------: | -----: | ---: |
