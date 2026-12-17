@@ -2,9 +2,17 @@
 
 A minimalist's claude code setup.
 
+This plugin is for developers who still read and write code every day. It gives you faster, more efficient context management in your conversations. You don't have to decide whether to use a skill or an agent; Claude decides for you, right in your own workflow.
+
 ## Installation
 
-Run this command in claude code 2.1.275 or later:
+Paste this prompt into claude code:
+
+```text
+Install the minimal-claude-code plugin by running `claude plugin install minimal-claude-code --marketplace Byunk/minimal-claude-code`. If that fails because `--marketplace` isn't recognized, update Claude Code with `claude update` and try again. Once it's installed, tell me to run `/reload-plugins`.
+```
+
+Or run this command in claude code 2.1.275 or later:
 
 ```
 /plugin install minimal-claude-code --marketplace Byunk/minimal-claude-code
