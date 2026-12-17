@@ -1,0 +1,18 @@
+# Measured on macOS 27.2 with Python 3.15.3.
+# https://docs.python.org/3/library/stdtypes.html#str.splitlines
+
+version = 1
+prompt = """
+A text editor written in Python splits a document into lines in two places: with \
+`str.splitlines()` when the user pastes text, and by iterating over a file opened with \
+`open(path, encoding="utf-8")` when it loads a file. Do the two paths give the same lines \
+for the same text? If not, which characters make the difference? Also say what \
+`bytes.splitlines()` does with the UTF-8 bytes of the same text."""
+
+checklist = [
+  "The two paths do not give the same lines.",
+  "`str.splitlines()` also splits at U+2028 and U+2029.",
+  "`str.splitlines()` also splits at other characters, such as `\\x85`, `\\x0c`, `\\x0b`, or `\\x1c`-`\\x1e`. (One example is sufficient.)",
+  "Iterating over the text file splits only at `\\n`, `\\r`, and `\\r\\n`, so U+2028 and U+2029 stay inside a line.",
+  "`bytes.splitlines()` splits only at `\\n`, `\\r`, and `\\r\\n`.",
+]

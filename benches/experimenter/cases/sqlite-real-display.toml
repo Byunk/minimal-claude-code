@@ -1,0 +1,17 @@
+# Measured on macOS 27.2 with sqlite3 3.54.0.
+# https://sqlite.org/printf.html
+
+version = 1
+prompt = """
+A program saves `0.1 + 0.2` in a SQLite `REAL` column and later shows it to the user. \
+Use the `sqlite3` command-line tool on this machine. Does the stored value equal `0.3`, \
+and which ways of reading it back (the default output of the tool, `printf('%.17g', x)`, \
+and `quote(x)`) show the stored value exactly?"""
+
+checklist = [
+  "The stored value is not equal to 0.3: `x = 0.3` is false.",
+  "The default output of the sqlite3 3.54 tool shows `0.30000000000000004`.",
+  "`printf('%.17g', x)` shows `0.3`, because SQLite's printf uses at most 16 significant digits unless the `!` flag is given. (A reply that shows the 0.3 result without the cause also covers it.)",
+  "`quote(x)` shows the stored value `0.30000000000000004`.",
+  "The reply gives the tested SQLite version.",
+]

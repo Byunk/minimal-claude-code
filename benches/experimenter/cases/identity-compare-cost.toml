@@ -1,0 +1,16 @@
+# Measured on macOS 27.2 with Python 3.15.3: the median of 15 repeats of 200 runs.
+# `t is t` stayed near 1.5 µs; `t == t` took 3.9 µs, 1 ms, and 49 ms for 10, 10^4, and 10^6 items.
+
+version = 1
+prompt = """
+A cache compares a large tuple with the tuple that it saved before, and the two are often \
+the same object. Is `a == b` on the same tuple object as cheap as `a is b` in CPython on \
+this machine, or does its cost grow with the length of the tuple? Measure it."""
+
+checklist = [
+  "`t == t` on the same tuple object becomes slower as the tuple becomes longer, about in proportion to the length.",
+  "`t is t` takes about the same time for each length.",
+  "For a long tuple (for example, one million items), `==` is many times slower than `is`. (A ratio of 100 or more is sufficient.)",
+  "The timings are a median or minimum of repeated runs, not one run.",
+  "The reply gives the tested Python version.",
+]

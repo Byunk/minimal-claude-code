@@ -1,0 +1,12 @@
+agent = "../../agents/experimenter.md"
+
+[matrix]
+models = ["claude-haiku-5-5", "claude-sonnet-5-5"]
+efforts = ["low", "medium"]
+repetitions = 3
+
+[limits]
+timeout_seconds = 900
+
+[judge]
+model = "claude-opus-5-5"

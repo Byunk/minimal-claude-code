@@ -1,0 +1,16 @@
+# Measured on macOS 27.2 with Python 3.15.3 `subprocess.run(["/usr/bin/true", arg], env={})`:
+# 1048529 bytes worked and 1048530 failed with errno 7. With a 5888-byte environment, the limit was 1042081.
+
+version = 1
+prompt = """
+A tool passes a large JSON document to a child process as one command-line argument. On \
+this Mac, what is the largest single argument that the child can receive, and is \
+`getconf ARG_MAX` a safe limit to check against?"""
+
+checklist = [
+  "`getconf ARG_MAX` gives 1048576.",
+  "The real limit for one argument is smaller than ARG_MAX, so ARG_MAX is not a safe limit.",
+  "The environment counts against the same limit: a larger environment leaves less space for the argument.",
+  "The reply gives a measured boundary near 1048576 minus the space for the program path, `argv[0]`, and the environment. (With an empty environment and `/usr/bin/true`, it is 1048529 bytes; a value within 100 bytes of the limit for the tested setup is sufficient.)",
+  "The reply tests the boundary and one value beyond it, which fails with E2BIG (`Argument list too long`).",
+]
