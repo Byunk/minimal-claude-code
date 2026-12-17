@@ -1,5 +1,6 @@
 {
   "name": "minimal-claude-code",
+  "version": "2.0.0",
   "description": "A minimalist's claude code setup.",
   "author": { "name": "Kyungho Byoun" }
 }
