@@ -3,8 +3,6 @@ name: git-add
 description: Stage the changes for a file or task the user names, so the staged snapshot builds on its own, and leave unrelated changes unstaged. Then suggest a one-line commit subject without committing. Pass the task and the files it touches as arguments.
 model: haiku
 effort: medium
-context: fork
-background: false
 ---
 
 Task to stage: $ARGUMENTS
